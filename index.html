@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>arithmetic</title>
+        <style>
+            div {
+                border: 2px solid rgb(167, 165, 165);
+                max-width: fit-content;
+                margin-top: 16.5em;
+                margin-left: 40em;
+                text-align: center;
+                background:linear-gradient(#FFCCF2,#977dff);
+                border-radius: 20px;
+                padding: 10px 10px 10px 10px;
+                font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            }
+            .border {
+                padding-top: 6px;
+                padding-bottom: 6px;
+            }
+
+        </style>
+</head>
+<body>
+    <div>
+        <form name="perhitungan">
+            <table>
+                <p style="color:white; font-weight:bold; font-size:35px;">Kalkulator</p>
+                <tr>
+                    <td style="color:white; font-size: 18px;">Input Bilangan 1</td>
+                    <td><input class="border" type="number" name="bil1" size="30"></td>
+                </tr>        
+                                    
+                <tr>
+                    <td style="color:white; font-size: 18px;">Input Bilangan 2</td>
+                    <td><input class="border" type="number" name="bil2" size="30"></td>
+                </tr>      
+                      
+                <tr>
+                    <td></td>
+                    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                     <button type="button" onclick="proses('+')" name="submit">+</button>&nbsp;&nbsp;&nbsp;
+                     <button type="button" onclick="proses('-')" name="submit">-</button>&nbsp;&nbsp;&nbsp;
+                     <button type="button" onclick="proses('*')" name="submit">x</button>&nbsp;&nbsp;&nbsp;        
+                     <button type="button" onclick="proses('/')" name="submit">/</button>
+                    </td>
+                </tr>              
+                <tr>
+                    <td style="color:white; font-size: 18px;">Hasil</td>
+                    <td><input class="border" type="text" id="hasil" readonly></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+
+        <script>
+            function proses(operator)
+            {
+                let bil1 = (document.perhitungan.bil1.value *1);
+                let bil2 = (document.perhitungan.bil2.value *1);
+                let hasil = 0;
+
+                if (operator == "+" ) {
+                    hasil = bil1 + bil2;
+                } else if (operator == "-") {
+                    hasil = bil1 - bil2;
+                } else if (operator == "*") {
+                    hasil = bil1 * bil2;
+                } else if (operator == "/") {
+                    hasil = bil1 / bil2;
+                }
+
+                document.getElementById("hasil").value = hasil;
+            }
+        </script>
+</body>
+</html>
